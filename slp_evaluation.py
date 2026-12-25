@@ -82,8 +82,8 @@ def verdict_obergrenze(r: F.Naor, obergrenze: int) -> tuple:
     else:
         aend = f"Wohlfahrt {zahl(s_c, 3)} statt {zahl(r.s_e, 3)} je Bedienzeit"
     return "info", (f"Obergrenze {obergrenze} statt {r.n_e}: {aend}, aber {prozent(pb_c)} statt {prozent(pb_e)} der Ankommenden gehen ohne Einkauf "
-                    f"(verlorene Verkäufe der Filiale, ohne Marge gerechnet). Eine Maut von {zahl(tief / r.a, 2)} bis {zahl(hoch / r.a, 2)} R wirkt wie diese Obergrenze "
-                    f"({_bedingung(r)}).")
+                    f"(verlorene Verkäufe der Filiale, ohne Marge gerechnet). Eine Maut von {zahl(tief / r.a, 2)} bis {zahl(hoch / r.a, 2)} R führt zur selben Schwelle wie diese Obergrenze; "
+                    f"die Wohlfahrt oben gilt dann für die Kundschaft nur, wenn die Gebühr an sie zurückfließt ({_bedingung(r)}).")
 
 
 def verdict_simulation(sim_frei: dict, sim_cap: dict, obergrenze: int, n_e: int, seed: int) -> tuple:
@@ -122,7 +122,7 @@ def verdict_marge(r: F.Naor) -> tuple:
         mitte = f" (die Kundschaft hört von sich aus bei {r.n_e} auf)"
         art = "info"
     elif r.n_tot > r.n_e:
-        mitte = f", das sind mehr Anwesende als die {r.n_e}, bei denen die Kundschaft von sich aus aufhört: die Filiale wollte mehr Schlange, als die Kundschaft zulässt"
+        mitte = f", das sind mehr Anwesende als die {r.n_e}, bei denen die Kundschaft von sich aus aufhört: für beide zusammen ist eine längere Schlange besser, als die Kundschaft von sich aus zulässt"
         art = "warning"
     elif r.n_tot == r.n_e:
         mitte = f": die Obergrenze greift nicht mehr, die Kundschaft stellt sich von selbst so an ({r.n_e}), wie es mit dieser Marge für beide am besten ist"
@@ -134,7 +134,7 @@ def verdict_marge(r: F.Naor) -> tuple:
         schwellen = "Schon ohne Marge greift die Obergrenze nicht (n* = n_e)."
     else:
         schwellen = (f"Erst ab einer Marge vom {zahl(k1, 2)}-Fachen des Kundennutzens greift die Obergrenze nicht mehr (Gleichstand bei genau diesem Wert); "
-                     f"mehr Anwesende, als die Kundschaft von sich aus zulässt, wollte die Filiale erst ab dem {zahl(k2, 2)}-Fachen")
+                     f"mehr Anwesende, als die Kundschaft von sich aus zulässt, sind für beide zusammen erst ab dem {zahl(k2, 2)}-Fachen besser")
     return art, f"{kopf}{mitte}. {schwellen} ({_bedingung(r)}; eigene Modellerweiterung)."
 
 

@@ -11,9 +11,9 @@ anwesend sind, und entscheidet einzeln, ob sie sich anstellt. **Jeder, der sich 
 jeder nur seine eigene Wartezeit bezahlt, nicht die zusätzliche Wartezeit aller, die nach ihm kommen: die **Selbstoptimierung (self-optimization)** der
 Kundschaft stellt sich mindestens so weit an, auf dem Raster meist weiter (152 von 169 Zellen), als es für alle zusammen am besten wäre (das **Sozialoptimum**). Das folgt aus der Formel im Expander, nicht aus einer Beobachtung von Kundschaft.
 
-Die Demo misst, wie weit die beiden Schwellen auseinanderliegen, was die beste **Obergrenze** (in der Literatur: Maut) die Filiale an abgewiesener Kundschaft kostet
+Die Demo misst, wie weit die beiden Schwellen auseinanderliegen, was die beste **Obergrenze** die Filiale an abgewiesener Kundschaft kostet (Naor erreicht dieselbe Schwelle mit einer Gebühr, der Maut)
 und wann das Argument nicht gilt: „zu lang“ gilt hier für die **Wohlfahrt der Kundschaft** bei sichtbarer Länge, gleichen Kunden und Bedienung nach Ankunft. Wie groß
-der Verlust ist, hängt stark an der **Auslastung**: bei gleichem Abstand der Schwellen (fünf Anwesende) reicht er auf dem Raster von 0 bis 84 %. Erst bei hoher **Marge der Filiale** (eigene Modellerweiterung; in der Stoßzeit ab dem 3,36-Fachen von R je Bedienung) will die Filiale mehr Anwesende, als die Kundschaft von sich aus zulässt.
+der Verlust ist, hängt stark an der **Auslastung**: bei gleichem Abstand der Schwellen (fünf Anwesende) reicht er auf dem Raster von 0 bis 84 %. Erst bei hoher **Marge der Filiale** (eigene Modellerweiterung; in der Stoßzeit ab dem 3,36-Fachen von R je Bedienung) sind für Kundschaft und Filiale zusammen mehr Anwesende besser, als die Kundschaft von sich aus zulässt.
 Der zweite Reiter fragt bei **zwei Kassen**, ob die Wahl „kürzere Schlange“ stimmt: im Mittel meist, im Einzelfall war sie im Rückblick je nach Auslastung und Bedienzeit bei 7 bis 39 % der Ankünfte mit ungleichen Schlangen die langsamere (bei fester Bedienzeit in 0 %), und ein Gegenbeispiel im Erwartungswert gibt es
 bei bestimmten Bedienzeiten. Bekannt sind die Schwelle und die Maut aus der Literatur (Naor 1969; Lehrbuch von Hassin/Haviv 2003); gemessen sind hier die Größenordnungen, die Gegenfälle und die Zählungen.
 
@@ -58,13 +58,13 @@ $n+1$ hat, ist $f(n)\ge n+1$, und daraus folgt $n^*\le n_e$. Strikt ($n^*<n_e$) 
 ($S(n^*)=S(n^*+1)$); die App nennt dann die kleinere und weist den Gleichstand aus. $n^*$ sinkt mit der Auslastung und steigt mit der Wartebereitschaft.
 
 **Obergrenze und Maut.** Eine Maut $p$ vor dem Beitritt lässt bei $q$ Anwesenden nur bei, wenn $a-p-(q+1)\ge0$; jede Maut aus $(a-n-1,\,a-n]$ (in Einheiten von $C/\mu$) wirkt wie die
-harte Obergrenze $n$ („der Nummernautomat gibt höchstens $n$ Marken aus“). Der **Monopolist** (Betreiber, der die Einnahme maximiert) wählt die Schwelle $n_m$, die
-$\lambda(1-p_n)(a-n)$ größtmacht; gemessen ist $n_m\le n^*\le n_e$ (Zählung in der README, kein Beweis). Wer abgewiesen wird, geht ohne Einkauf: das sind verlorene
+harte Obergrenze $n$ („der Nummernautomat gibt höchstens $n$ Marken aus“). Gleich sind beide in der Summe $S(n)$, in der Zahlungen nicht zählen; die Kundschaft allein hat mit einer Maut um die gezahlte Gebühr weniger. Der **Monopolist** (Betreiber, der die Einnahme maximiert) wählt die Schwelle $n_m$, die
+$\lambda(1-p_n)(a-n)$ größtmacht; es gilt $n_m\le n^*\le n_e$ (Naor 1969, zitiert nach Hassin/Haviv 2003, S. 31; auf dem Raster nachgezählt). Wer abgewiesen wird, geht ohne Einkauf: das sind verlorene
 Verkäufe der Filiale, bevor eine Marge gezählt ist.
 
 **Marge der Filiale (eigene Modellerweiterung).** Zählt die Gesamtrechnung zusätzlich eine Marge $m=k\,R$ je Bedienung, während die Kundschaft weiter nach $R$ entscheidet,
 gilt dieselbe Formel mit $a(1+k)$ statt $a$: $n_{tot}=\min\{n\ge1:\ f(n)\ge a(1+k)\}$. Ab $k_1=(f(n_e-1)-a)/a$ ist $n_{tot}\ge n_e$ (die Obergrenze greift nicht mehr),
-erst ab $k_2=(f(n_e)-a)/a$ ist $n_{tot}>n_e$ (die Filiale wollte mehr Anwesende, als die Kundschaft von sich aus zulässt). Ob Filialen so entscheiden, ist nicht belegt.
+erst ab $k_2=(f(n_e)-a)/a$ ist $n_{tot}>n_e$ (für Kundschaft und Filiale zusammen sind mehr Anwesende besser, als die Kundschaft von sich aus zulässt). Ob Filialen so entscheiden, ist nicht belegt.
 
 **Länge verborgen.** Sieht die Kundschaft die Länge nicht, tritt jede Ankunft mit derselben Wahrscheinlichkeit $x$ bei; die Verweilzeit ist dann $1/(1-x)$ (M/M/1 mit Rate $x$). Im
 Gleichgewicht ist $x_e=\min(\rho,\,1-1/a)$. Ist $x_e<\rho$, ist jeder gerade indifferent, die Kundenwohlfahrt ist genau 0.
@@ -96,11 +96,9 @@ Modellrechnung mit erfundenen Parametern, keine Handelsdaten, keine Feldzahlen. 
 könnte oder welche Bedienzeit-Verteilung echte Kassen haben. Die Obergrenze ist Modell, keine Empfehlung.
 
 **Bekannt, nicht neu.** Die Schwelle der Kundschaft und die Maut stehen seit Naor (1969) in der Literatur und im Lehrbuch von Hassin/Haviv (2003); dass es Bedienzeitverteilungen gibt, bei denen die Wahl nach Köpfen nicht
-die beste ist, ist bekannt (Whitt 1986, nur Abstract-Stand). Gemessen sind hier die Zahlen, die Gegenfälle und die Zählungen. Neuheit gegenüber der Literatur wird nicht behauptet.
+die beste ist, ist bekannt (Whitt 1986, zitiert nach Hassin/Haviv 2003). Gemessen sind hier die Zahlen, die Gegenfälle und die Zählungen. Neuheit gegenüber der Literatur wird nicht behauptet.
 
-**Quellen und wie weit gelesen.** Naor, Econometrica 37(1), 1969: nur Abstract, das Original ist nicht gelesen; alle Zahlen sind eigene Rechnung. Hassin/Haviv, *To Queue or Not to Queue*
-(2003): Teile (Annahmen, $n_e=\\lfloor R\\mu/C\\rfloor$, Maut-Schwellen). Whitt, Oper. Res. 34(1), 1986: nur Abstract; welche Verteilungen ein Gegenbeispiel liefern, ist hier gemessen, nicht zitiert.
-Die Ordnung $n_m\\le n^*\\le n_e$ nennt arXiv 2409.04090; arXiv 2401.13812 nennt $n^*\\le n_e$ (Gleichgewichtseintritt übermäßig); beide nur teilweise gelesen; hier ist die Ordnung nur gezählt.
+**Quellen.** Gelesen: Hassin/Haviv, *To Queue or Not to Queue* (2003), die hier gebrauchten Stellen zu Naors Modell (Schwellen, Gebühr, Monopolist) und zur Wahl der kürzeren Schlange (S. 42). Nach diesem Buch zitiert: Naor, Econometrica 37(1), 1969 (Schwellen, Gebühr, die Ordnung $n_m\\le n^*\\le n_e$, S. 31) und W. Whitt, *Deciding which queue to join: some counterexamples*, Oper. Res. 34, 1986, S. 55–62 (wer nur die Zahl der Anwesenden sieht und die bisherige Bedienzeit nicht kennt, ist mit der kürzesten Schlange nicht unbedingt am besten bedient). Welche Verteilungen hier Gegenbeispiele liefern, ist gemessen, nicht zitiert. Alle Zahlen sind eigene Rechnung.
 
 **Nicht gemessen.** Ungleiche Kunden (R oder C je Kunde verschieden); mehrere Bedienstellen und nicht exponentielle Bedienzeiten im Beitrittsmodell; Abbruch und Wechseln;
 zustandsabhängige Maut (hier nur die konstante Maut für eine Schwelle); unbeobachtbare Länge außer dem einen Gleichgewicht; mehr als zwei Kassen im zweiten Reiter; Bedienzeiten
@@ -147,7 +145,7 @@ MATHE_BLOECKE = [
     r"n_e=\lfloor a\rfloor,\qquad n^*=\min\{n\ge1:\ f(n)\ge a\},\qquad f(n)\ge n+1\ \Rightarrow\ n^*\le n_e",
     r"\text{Verlust}=\frac{S(n^*)-S(n_e)}{S(n^*)},\qquad \text{Gewinn der Obergrenze}=\frac{S(n^*)-S(n_e)}{S(n_e)}",
     r"n_{tot}=\min\{n\ge1:\ f(n)\ge a\,(1+k)\},\qquad k_1=\frac{f(n_e-1)-a}{a},\qquad k_2=\frac{f(n_e)-a}{a}",
-    r"D(n_k,n_l)=\mathbb E\bigl[W_{\text{lang}}-W_{\text{kurz}}\mid n_k<n_l\bigr],\qquad \text{Gegenbeispiel: }D<0",
+    r"D(n_k,n_l)=\mathbb E\bigl[W_{\text{lang}}-W_{\text{kurz}}\mid (n_k,n_l)\bigr],\quad n_k<n_l,\qquad \text{Gegenbeispiel: }D<0",
 ]
 MATHE_NACH = """
 Im zweiten Reiter ist $W$ die Wartezeit bis zum Beginn der eigenen Bedienung, $n_k<n_l$ sind die Zahlen der Anwesenden in der kürzeren und der längeren Schlange, und der Erwartungswert

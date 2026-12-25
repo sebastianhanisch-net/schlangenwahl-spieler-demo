@@ -62,7 +62,7 @@ def test_marge_alle_zweige():
     zwischen = E.verdict_marge(F.naor(0.9, 9.5, 2.0))
     assert zwischen[0] == "info" and "Obergrenze 7 am besten" in zwischen[1] and "ohne Marge 4" in zwischen[1]
     mehr = E.verdict_marge(F.naor(0.9, 9.5, 4.0))
-    assert mehr[0] == "warning" and "Obergrenze 10 am besten" in mehr[1] and "mehr Schlange" in mehr[1]
+    assert mehr[0] == "warning" and "Obergrenze 10 am besten" in mehr[1] and "längere Schlange" in mehr[1] and "für beide zusammen" in mehr[1]
     eng = E.verdict_marge(F.naor(0.1, 2.5))
     assert "n* = n_e" in eng[1]
     for v in (k0, gleich, zwischen, mehr, eng):
@@ -148,7 +148,7 @@ def test_keine_verbotenen_woerter_in_texten_und_quellen():
 def test_texte_nennen_die_pflichtaussagen():
     assert "Anwendungsbeispiel, keine Beratung; alle Daten sind erfunden." in T.EINLEITUNG
     assert "Neuheit gegenüber der Literatur wird nicht behauptet" in T.GRENZEN
-    assert "nur Abstract" in T.GRENZEN and "Naor" in T.GRENZEN and "Whitt" in T.GRENZEN
+    assert "zitiert" in T.GRENZEN and "Hassin/Haviv" in T.GRENZEN and "Naor" in T.GRENZEN and "Whitt" in T.GRENZEN
     assert "Marge der Filiale" in T.GRENZEN and "eigene Modellerweiterung" in T.GRENZEN
     assert len(T.ANNAHMEN) == 10
 

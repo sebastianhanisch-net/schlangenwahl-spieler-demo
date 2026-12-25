@@ -42,8 +42,8 @@ Gleich wie im Plan (auf die genannten Stellen): Stoßzeit 9 / 4 / 2, Verlust 18,
 2. **Linux-Check / Docker** steht aus; die eingefrorenen Tabellen sind unter Windows gerechnet, Tests vergleichen auf 10⁻⁹ relativ (Zählungen exakt).
 3. **Simulation gegen exakte Kette** liegt im Mittel leicht darunter (mittleres z der 385 Vergleiche zwischen −0,4 und −0,1, je Zelle zwischen −0,6 und +0,05); Ursache nicht untersucht, kein Verzerrungstest. Die Aussage „innerhalb von zwei Standardfehlern in 362 von 385“ ist richtig, ein Gütenachweis der Simulation ist sie nicht.
 4. **Mehrfaches Testen:** bei rund 3.700 ausgewerteten Zuständen kann ein einzelnes z < −3 Zufall sein; in Zellen mit nur 1 bis 3 Gegenbeispielen (Zweipunkt 91, ρ = 0,5 / 0,8) ist das nicht ausgeschlossen. Die Zellen mit 16 bis 26 Gegenbeispielen sind es nicht.
-5. **Ordnung n_m ≤ n\* ≤ n_e** ist nur gezählt (169 Zellen), nicht bewiesen; Quellen nennen sie (arXiv 2409.04090, 2401.13812, Teile gelesen).
-6. **Quellen im Original** nicht gelesen: Naor 1969 und Whitt 1986 (nur Abstract), Hassin/Haviv (Teile). Vor Veröffentlichung lesen (Plan Z5 d).
+5. **Ordnung n_m ≤ n\* ≤ n_e:** nach Hassin/Haviv (2003), S. 31, von Naor gezeigt; hier zusätzlich auf 169 Zellen nachgezählt.
+6. **Quellen:** Naor 1969 und Whitt 1986 sind in App und README nach Hassin/Haviv zitiert, die Originale liegen nicht vor.
 7. **Erklärseite**, Website-Karte, Suchindex, Themenseiten-Gruppe „Handel & Filiale“, `claim_review.py`, Freigabe für Repo/Push/Deploy: nicht Teil des Auftrags.
 8. Der Verlust-Satz im Verdikt „so lange Schlangen kommen bei dieser Auslastung kaum vor“ (Verlust < 1 % trotz großem Abstand) ist Deutung; die Messung ist der Verlust, nicht die Häufigkeit langer Schlangen.
 9. Deutung der Whitt-Gegenbeispiele (Länge verrät etwas über verbrachte Bedienzeit) steht ausdrücklich als nicht geprüft in App und README.

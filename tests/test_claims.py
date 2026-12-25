@@ -24,6 +24,9 @@ def test_k1_stosszeit():
     assert (_p(r.abgewiesen_e), _p(r.abgewiesen_star)) == (5.95, 16.02)
     assert (round(float((r.maut - 1) / r.a), 2), round(float(r.maut / r.a), 2)) == (0.47, 0.58)      # Maut-Bereich von n* = 4 in R
     assert round(float(r.s_e), 3) == 4.395 and round(float(r.s_star), 3) == 5.390
+    # README: die Kundschaft allein zahlt die Maut (mehr als a − n* − 1) auf jeden Beitritt
+    durchsatz = 0.9 * (1 - float(r.abgewiesen_star))
+    assert round(float(r.s_star) - float(r.maut - 1) * durchsatz, 2) == 1.99
 
 
 def test_k2_k3_k4_weitere_praesets():
