@@ -70,6 +70,17 @@ st.html(kopf_css(dunkles_design()))
 with st.container(key="kopf"):
     st.title(f"🚶 {T.TITEL}")
 st.markdown(T.EINLEITUNG)
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/alle-rechnen-richtig-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Eine erfundene Filiale hat eine geöffnete Kasse. Wer kommt, sieht, wie viele Menschen dort sind, und stellt sich an, wenn der Einkauf die eigene Wartezeit wert ist. Diese Rechnung ist für die einzelne Person richtig. Sie lässt aber aus, dass Menschen, die danach kommen, ihretwegen länger warten. Deshalb wird die Schlange meist länger, als es für die Kundschaft zusammen am besten wäre. Die Demo zeigt, wie weit beides auseinanderliegt, was eine Obergrenze bringt und kostet und wann sie kaum etwas ändert. Ein zweiter Teil fragt bei zwei Kassen, ob die kürzere Schlange immer die schnellere ist. Alle Zahlen sind erfunden; es ist ein Anwendungsbeispiel, keine Beratung.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/alle-rechnen-richtig-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.caption("🔗 Die Adresszeile oben spiegelt Ihre aktuelle Konfiguration wider – einfach kopieren, um ein Szenario zu teilen.")
 
 load_permalink_settings()
@@ -241,6 +252,25 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
     st.markdown(T.GRENZEN)
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/alle-rechnen-richtig-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind eine Kasse mit zufälligen Ankünften und zufälligen Bedienzeiten, der Nutzen eines Einkaufs und die Kosten der Zeit an der Kasse. Gesucht ist, bis zu welcher Länge sich die Kundschaft von selbst anstellt und welche Obergrenze für alle zusammen am besten ist.
+
+| Symbol | Bedeutung |
+|---|---|
+| $\rho=\lambda/\mu$ | Auslastungsangebot: Ankunftsrate durch Bedienrate (Zeit in mittleren Bedienzeiten, $\mu=1$) |
+| $a=R\mu/C$ | Wartebereitschaft: so viele mittlere Bedienzeiten ist der Einkauf wert |
+| $n$ | Schwelle: höchste Zahl an der Kasse nach dem Beitritt, die bediente Person mitgezählt |
+| $n_e$, $n^*$, $n_m$ | Schwelle der Kundschaft, beste Schwelle, Schwelle eines Betreibers, der die Einnahme maximiert |
+| $p_n$, $L_n$ | Anteil abgewiesener Ankünfte und mittlere Zahl an der Kasse bei Schwelle $n$ |
+| $S(n)$ | Wohlfahrt je Zeit: Nutzen der Bedienten minus Kosten der Anwesenden |
+| $k$ | Marge der Filiale je Bedienung in Anteilen von $R$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/alle-rechnen-richtig-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(T.MATHE_LESEHILFE)
     for block in T.MATHE_BLOECKE:
         st.latex(block)
